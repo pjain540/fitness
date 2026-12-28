@@ -1,16 +1,23 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import { Dumbbell, Timer, Zap, CheckCircle2 } from "lucide-react";
 import { GYM_PROGRAMS } from "@/data/gymData";
 
-export default function DisciplinesSection() {
-  const [activeId, setActiveId] = useState<string>(GYM_PROGRAMS[0].id);
+interface DisciplinesSectionProps {
+  activeId: string;
+  onSelect: (id: string) => void;
+}
+
+export default function DisciplinesSection({ activeId, onSelect }: DisciplinesSectionProps) {
   const active = GYM_PROGRAMS.find((d) => d.id === activeId) || GYM_PROGRAMS[0];
 
   return (
-    <section id="programs" className="py-20 sm:py-28 border-b border-white/10 bg-[#0C0C0F]">
+    <section
+      id="programs"
+      className="scroll-mt-20 py-20 sm:py-28 border-b border-white/10 bg-[#0C0C0F]"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#D99B52]">
@@ -35,7 +42,7 @@ export default function DisciplinesSection() {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setActiveId(item.id)}
+                  onClick={() => onSelect(item.id)}
                   className={`group text-left rounded-2xl border p-5 transition-all duration-300 ease-out cursor-pointer ${
                     isSelected
                       ? "border-[#FF5A1F]/60 bg-[#15151A] shadow-[0_0_30px_rgba(255,90,31,0.1)]"

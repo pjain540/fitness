@@ -13,9 +13,12 @@ import CoachesAndFooter from "@/components/CoachesAndFooter";
 import TrialBookingModal from "@/components/TrialBookingModal";
 import BookingChatWidget from "@/components/BookingChatWidget";
 
+import { GYM_PROGRAMS } from "@/data/gymData";
+
 export default function HomePage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalBranchId, setModalBranchId] = useState<string | undefined>(undefined);
+  const [activeProgramId, setActiveProgramId] = useState<string>(GYM_PROGRAMS[0].id);
 
   const handleOpenTrial = (branchId?: string) => {
     setModalBranchId(branchId);
@@ -28,12 +31,15 @@ export default function HomePage() {
       <main className="flex-1">
         <HeroSection onOpenTrial={handleOpenTrial} />
         <IndiaBranchExplorer onBookBranch={handleOpenTrial} />
-        <DisciplinesSection />
+        <DisciplinesSection activeId={activeProgramId} onSelect={setActiveProgramId} />
         <GalleryMarqueeSection />
         <MembershipPassport onOpenTrial={handleOpenTrial} />
         <TestimonialsSection />
         <FaqSection />
-        <CoachesAndFooter onOpenTrial={handleOpenTrial} />
+        <CoachesAndFooter
+          onOpenTrial={handleOpenTrial}
+          onSelectProgram={setActiveProgramId}
+        />
       </main>
       <BookingChatWidget onOpenTrial={handleOpenTrial} />
       {modalOpen && (

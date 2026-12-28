@@ -133,7 +133,7 @@ export default function IndiaBranchExplorer({ onBookBranch }: IndiaBranchExplore
         {/* Main Grid: India Map + Synced Branch Slider */}
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left: Interactive India Map */}
-          <div className="relative rounded-3xl border border-white/10 bg-[#121216] p-6 sm:p-8 lg:col-span-5 flex flex-col justify-between overflow-hidden">
+          <div className="relative rounded-3xl border border-white/10 bg-[#121216] p-6 sm:p-8 lg:col-span-5 flex flex-col justify-between overflow-hidden transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#FF5A1F]/50 hover:shadow-[0_18px_40px_-15px_rgba(255,90,31,0.22)]">
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs uppercase tracking-widest text-[#A1A1AA]">
                 INDIA BRANCH LOCATOR
