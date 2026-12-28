@@ -48,7 +48,7 @@ export default function MembershipPassport({ onOpenTrial }: MembershipPassportPr
             >
               {BRANCHES.map((b) => (
                 <option key={b.id} value={b.id}>
-                  Home Gym: {b.city} ({b.code})
+                  {b.city} — {b.neighborhood}
                 </option>
               ))}
             </select>
