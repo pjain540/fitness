@@ -46,7 +46,7 @@ export default function HeroSection({ onOpenTrial }: HeroSectionProps) {
       <div
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="relative min-h-[86vh] flex items-end pb-14 pt-24 sm:items-center sm:pb-20 [perspective:1200px]"
+        className="keep-dark-text relative overflow-hidden min-h-[86vh] flex items-end pb-14 pt-24 sm:items-center sm:pb-20 [perspective:1200px]"
       >
         <div
           className="absolute inset-0 transition-transform duration-300 ease-out"
@@ -168,7 +168,7 @@ export default function HeroSection({ onOpenTrial }: HeroSectionProps) {
       </div>
 
       {/* Pan-India Marquee */}
-      <div className="border-t border-white/10 bg-[#121216] py-3.5 overflow-hidden">
+      <div className="relative z-20 border-t border-white/10 bg-[#121216] py-3.5 overflow-hidden">
         <div className="animate-marquee flex items-center gap-8">
           {[...tickerCities, ...tickerCities].map((city, idx) => (
             <div key={idx} className="flex items-center gap-8 whitespace-nowrap">

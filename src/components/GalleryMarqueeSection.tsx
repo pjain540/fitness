@@ -73,7 +73,7 @@ export default function GalleryMarqueeSection() {
                 className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/20 to-transparent" />
-              <div className="absolute bottom-4 left-5 right-5">
+              <div className="keep-dark-text absolute bottom-4 left-5 right-5">
                 <span className="inline-block rounded-full bg-[#FF5A1F]/90 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
                   {item.city}
                 </span>

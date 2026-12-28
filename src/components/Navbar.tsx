@@ -1,7 +1,26 @@
 "use client";
 
-import React, { useState } from "react";
-import { Dumbbell, MapPin, Menu, X, ArrowUpRight } from "lucide-react";
+import React, { useState, useEffect, useSyncExternalStore } from "react";
+import { Dumbbell, MapPin, Menu, X, ArrowUpRight, Sun, Moon } from "lucide-react";
+
+const THEME_EVENT = "ironcore-theme-change";
+
+function subscribeTheme(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(THEME_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(THEME_EVENT, callback);
+  };
+}
+
+function getThemeSnapshot(): "dark" | "light" {
+  return localStorage.getItem("ironcore-theme") === "light" ? "light" : "dark";
+}
+
+function getThemeServerSnapshot(): "dark" | "light" {
+  return "dark";
+}
 
 interface NavbarProps {
   onOpenTrial: (branchId?: string) => void;
@@ -9,6 +28,22 @@ interface NavbarProps {
 
 export default function Navbar({ onOpenTrial }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getThemeServerSnapshot
+  );
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    localStorage.setItem("ironcore-theme", next);
+    document.documentElement.setAttribute("data-theme", next);
+    window.dispatchEvent(new Event(THEME_EVENT));
+  };
 
   const navLinks = [
     { label: "Branches", href: "#clubs" },
@@ -52,6 +87,14 @@ export default function Navbar({ onOpenTrial }: NavbarProps) {
 
         {/* Actions */}
         <div className="hidden items-center gap-3 md:flex">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Toggle dark and light theme"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#F4EFE6] transition hover:border-[#FF5A1F] hover:text-[#FF5A1F] cursor-pointer"
+          >
+            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
           <a
             href="#clubs"
             className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 font-mono text-xs text-[#D99B52] transition hover:border-[#D99B52]/40 hover:bg-white/10"
@@ -69,15 +112,25 @@ export default function Navbar({ onOpenTrial }: NavbarProps) {
           </button>
         </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label="Toggle navigation"
-          className="inline-flex items-center justify-center rounded-lg border border-white/10 p-2 text-[#F4EFE6] md:hidden"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        {/* Mobile Menu & Theme Buttons */}
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Toggle dark and light theme"
+            className="inline-flex items-center justify-center rounded-lg border border-white/10 p-2 text-[#F4EFE6]"
+          >
+            {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle navigation"
+            className="inline-flex items-center justify-center rounded-lg border border-white/10 p-2 text-[#F4EFE6]"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer */}

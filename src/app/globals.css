@@ -12,12 +12,99 @@
   --accent-ember: #ff5a1f;
   --accent-copper: #d99b52;
   --text-sandstone: #f4efe6;
+  --map-state-fill: #1a1a22;
+  --map-state-active: #2a1b18;
+  --map-state-stroke: rgba(244, 239, 230, 0.16);
+  --map-pin-text: #d4d4d8;
+  --map-pin-active-text: #ffffff;
+}
+
+html[data-theme="light"] {
+  --bg-obsidian: #f6f4ef;
+  --bg-basalt: #ffffff;
+  --text-sandstone: #121216;
+  --map-state-fill: #e7e4dc;
+  --map-state-active: #ffe4d6;
+  --map-state-stroke: rgba(18, 18, 22, 0.18);
+  --map-pin-text: #3f3f46;
+  --map-pin-active-text: #121216;
 }
 
 body {
   background-color: var(--bg-obsidian);
   color: var(--text-sandstone);
   overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Light Theme Surface & Text Overrides */
+html[data-theme="light"] .bg-\[\#09090B\],
+html[data-theme="light"] .bg-\[\#0B0B0E\],
+html[data-theme="light"] .bg-\[\#0C0C0F\] {
+  background-color: #f6f4ef !important;
+}
+
+html[data-theme="light"] .bg-\[\#09090B\]\/80 {
+  background-color: rgba(246, 244, 239, 0.88) !important;
+}
+
+html[data-theme="light"] .bg-\[\#09090B\]\/60,
+html[data-theme="light"] .bg-\[\#09090B\]\/70 {
+  background-color: #f1eee7 !important;
+}
+
+html[data-theme="light"] .bg-\[\#121216\],
+html[data-theme="light"] .bg-\[\#121216\]\/60,
+html[data-theme="light"] .bg-\[\#141419\],
+html[data-theme="light"] .bg-\[\#15151A\],
+html[data-theme="light"] .bg-\[\#16161C\],
+html[data-theme="light"] .bg-\[\#18181F\] {
+  background-color: #ffffff !important;
+}
+
+html[data-theme="light"] .from-\[\#1B1412\] {
+  --tw-gradient-from: #fff4ee !important;
+}
+
+html[data-theme="light"] .to-\[\#121216\] {
+  --tw-gradient-to: #ffffff !important;
+}
+
+html[data-theme="light"] .bg-white\/5,
+html[data-theme="light"] .bg-white\/10 {
+  background-color: rgba(18, 18, 22, 0.05) !important;
+}
+
+html[data-theme="light"] .text-\[\#F4EFE6\],
+html[data-theme="light"] .text-\[\#FFFFFF\],
+html[data-theme="light"] .text-\[\#E4E4E7\],
+html[data-theme="light"] .text-\[\#D4D4D8\] {
+  color: #18181b !important;
+}
+
+html[data-theme="light"] .text-\[\#A1A1AA\] {
+  color: #52525b !important;
+}
+
+html[data-theme="light"] .border-white\/5,
+html[data-theme="light"] .border-white\/10,
+html[data-theme="light"] .border-white\/15,
+html[data-theme="light"] .border-white\/20 {
+  border-color: rgba(18, 18, 22, 0.12) !important;
+}
+
+html[data-theme="light"] .divide-white\/10 > :not(:last-child) {
+  border-color: rgba(18, 18, 22, 0.1) !important;
+}
+
+/* Keep text white inside photo overlays & primary orange buttons */
+html[data-theme="light"] .keep-dark-text,
+html[data-theme="light"] .keep-dark-text .text-\[\#F4EFE6\],
+html[data-theme="light"] .keep-dark-text .text-\[\#D4D4D8\],
+html[data-theme="light"] .keep-dark-text .text-\[\#A1A1AA\],
+html[data-theme="light"] .bg-\[\#FF5A1F\],
+html[data-theme="light"] .bg-\[\#FF5A1F\] * {
+  color: #ffffff !important;
 }
 
 @keyframes marquee {

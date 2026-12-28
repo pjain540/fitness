@@ -167,8 +167,8 @@ export default function IndiaBranchExplorer({ onBookBranch }: IndiaBranchExplore
                     <path
                       key={loc.id}
                       d={loc.path}
-                      fill={isActiveState ? "#2A1B18" : "#1A1A22"}
-                      stroke={isActiveState ? "rgba(255,90,31,0.55)" : "rgba(244,239,230,0.16)"}
+                      fill={isActiveState ? "var(--map-state-active)" : "var(--map-state-fill)"}
+                      stroke={isActiveState ? "rgba(255,90,31,0.65)" : "var(--map-state-stroke)"}
                       strokeWidth="1.2"
                       strokeLinejoin="round"
                       className="transition-colors duration-300"
@@ -242,7 +242,7 @@ export default function IndiaBranchExplorer({ onBookBranch }: IndiaBranchExplore
                         x={branch.mapX + dx}
                         y={branch.mapY + dy}
                         textAnchor={alignLeft ? "end" : "start"}
-                        fill={isActive ? "#FFFFFF" : "#D4D4D8"}
+                        fill={isActive ? "var(--map-pin-active-text)" : "var(--map-pin-text)"}
                         fontSize={isActive ? "17" : "14"}
                         fontFamily="monospace"
                         fontWeight={isActive ? "700" : "500"}
@@ -283,7 +283,7 @@ export default function IndiaBranchExplorer({ onBookBranch }: IndiaBranchExplore
             onMouseLeave={() => setIsPaused(false)}
             className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#121216] overflow-hidden flex flex-col transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#FF5A1F]/50 hover:shadow-[0_18px_40px_-15px_rgba(255,90,31,0.22)]"
           >
-            <div className="relative h-64 sm:h-72 w-full">
+            <div className="keep-dark-text relative h-64 sm:h-72 w-full">
               <Image
                 src={activeBranch.image}
                 alt={`${activeBranch.city} ${activeBranch.neighborhood} gym`}
