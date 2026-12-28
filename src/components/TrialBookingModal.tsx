@@ -11,19 +11,52 @@ interface TrialBookingModalProps {
 
 const SLOTS = ["06:00 AM IST", "07:30 AM IST", "06:00 PM IST", "07:30 PM IST"];
 
+function getTodayDateString(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function formatReadableDate(dateStr: string): string {
+  if (!dateStr) return "";
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const dt = new Date(y, (m || 1) - 1, d || 1);
+  return dt.toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+function formatCustomTime(time24: string): string {
+  if (!time24) return "Custom Time";
+  const [hStr, mStr] = time24.split(":");
+  const h = Number(hStr);
+  const suffix = h >= 12 ? "PM" : "AM";
+  const h12 = h % 12 || 12;
+  return `${String(h12).padStart(2, "0")}:${mStr} ${suffix} IST`;
+}
+
 export default function TrialBookingModal({
   initialBranchId,
   onClose,
 }: TrialBookingModalProps) {
   const [branchId, setBranchId] = useState(initialBranchId || BRANCHES[0].id);
   const [programId, setProgramId] = useState(GYM_PROGRAMS[0].id);
+  const [selectedDate, setSelectedDate] = useState<string>(() => getTodayDateString());
   const [slot, setSlot] = useState(SLOTS[0]);
+  const [customTime, setCustomTime] = useState("09:00");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
+  const minDate = getTodayDateString();
   const selectedBranch = BRANCHES.find((b) => b.id === branchId) || BRANCHES[0];
   const selectedProgram = GYM_PROGRAMS.find((d) => d.id === programId) || GYM_PROGRAMS[0];
+  const displaySlot = slot === "CUSTOM" ? formatCustomTime(customTime) : slot;
+  const displayDate = formatReadableDate(selectedDate);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -94,9 +127,23 @@ export default function TrialBookingModal({
 
               <div>
                 <label className="block font-mono text-xs uppercase text-[#A1A1AA] mb-1.5">
+                  Select Date
+                </label>
+                <input
+                  type="date"
+                  required
+                  min={minDate}
+                  value={selectedDate}
+                  onChange={(e) => setSelectedDate(e.target.value)}
+                  className="w-full rounded-xl border border-white/15 bg-[#09090B] px-3.5 py-2.5 font-mono text-sm text-[#F4EFE6] outline-none focus:border-[#FF5A1F] [color-scheme:dark]"
+                />
+              </div>
+
+              <div>
+                <label className="block font-mono text-xs uppercase text-[#A1A1AA] mb-1.5">
                   Preferred Time Slot
                 </label>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {SLOTS.map((s) => (
                     <button
                       key={s}
@@ -111,7 +158,31 @@ export default function TrialBookingModal({
                       {s}
                     </button>
                   ))}
+                  <button
+                    type="button"
+                    onClick={() => setSlot("CUSTOM")}
+                    className={`col-span-2 sm:col-span-2 rounded-xl border px-3 py-2 font-mono text-xs transition cursor-pointer ${
+                      slot === "CUSTOM"
+                        ? "border-[#FF5A1F] bg-[#FF5A1F]/15 text-[#FF8A5B]"
+                        : "border-white/10 bg-[#09090B] text-[#A1A1AA] hover:text-[#F4EFE6]"
+                    }`}
+                  >
+                    + Custom Time
+                  </button>
                 </div>
+
+                {slot === "CUSTOM" && (
+                  <div className="mt-2.5 flex items-center gap-3 rounded-xl border border-[#FF5A1F]/40 bg-[#09090B] px-3.5 py-2">
+                    <span className="font-mono text-xs text-[#A1A1AA]">PICK TIME (IST):</span>
+                    <input
+                      type="time"
+                      required
+                      value={customTime}
+                      onChange={(e) => setCustomTime(e.target.value)}
+                      className="flex-1 bg-transparent font-mono text-sm text-[#F4EFE6] outline-none [color-scheme:dark]"
+                    />
+                  </div>
+                )}
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -179,7 +250,7 @@ export default function TrialBookingModal({
               <div className="flex items-center gap-2 text-sm text-[#F4EFE6]">
                 <Calendar className="h-4 w-4 text-[#D99B52]" />
                 <span>
-                  {selectedProgram.name} • {slot}
+                  {selectedProgram.name} • {displayDate} • {displaySlot}
                 </span>
               </div>
             </div>
