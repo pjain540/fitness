@@ -64,3 +64,38 @@ body {
 .animate-pulse-ring {
   animation: pulse-ring 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
 }
+
+@keyframes hero3dSettle {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) rotateX(24deg) rotateY(-8deg) translateY(36px) translateZ(-80px) scale(0.94);
+  }
+  65% {
+    opacity: 1;
+    transform: perspective(1200px) rotateX(-3deg) rotateY(1.5deg) translateY(-4px) translateZ(12px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateX(0deg) rotateY(0deg) translateY(0) translateZ(0) scale(1);
+  }
+}
+
+@keyframes heroBgSettle {
+  0% {
+    transform: perspective(1200px) scale(1.12) rotateX(3deg);
+    filter: brightness(0.7);
+  }
+  100% {
+    transform: perspective(1200px) scale(1) rotateX(0deg);
+    filter: brightness(1);
+  }
+}
+
+.animate-hero-3d {
+  transform-style: preserve-3d;
+  animation: hero3dSettle 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-bg {
+  animation: heroBgSettle 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}

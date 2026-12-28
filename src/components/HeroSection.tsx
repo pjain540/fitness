@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { ArrowRight, Dumbbell, ShieldCheck } from "lucide-react";
 import { BRANCHES } from "@/data/gymData";
@@ -10,6 +10,26 @@ interface HeroSectionProps {
 }
 
 export default function HeroSection({ onOpenTrial }: HeroSectionProps) {
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    const ry = (px - 0.5) * 8;
+    const rx = (0.5 - py) * 6;
+    setTilt({
+      rx,
+      ry,
+      gx: Math.round(px * 100),
+      gy: Math.round(py * 100),
+      active: true,
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
+  };
   const tickerCities = [
     "MUMBAI • BANDRA WEST",
     "BENGALURU • INDIRANAGAR",
@@ -23,25 +43,58 @@ export default function HeroSection({ onOpenTrial }: HeroSectionProps) {
 
   return (
     <section className="relative overflow-hidden border-b border-white/10">
-      <div className="relative min-h-[86vh] flex items-end pb-14 pt-24 sm:items-center sm:pb-20">
-        <Image
-          src="/images/hero-mumbai.jpg"
-          alt="IronCore Gym flagship training floor in Mumbai"
-          fill
-          priority
-          className="object-cover object-center opacity-55"
+      <div
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        className="relative min-h-[86vh] flex items-end pb-14 pt-24 sm:items-center sm:pb-20 [perspective:1200px]"
+      >
+        <div
+          className="absolute inset-0 transition-transform duration-300 ease-out"
+          style={{
+            transform: tilt.active
+              ? `perspective(1200px) rotateX(${tilt.rx * 0.45}deg) rotateY(${tilt.ry * 0.45}deg) scale(1.04)`
+              : "perspective(1200px) rotateX(0deg) rotateY(0deg) scale(1)",
+          }}
+        >
+          <Image
+            src="/images/hero-mumbai.jpg"
+            alt="IronCore Gym flagship training floor in Mumbai"
+            fill
+            priority
+            className="object-cover object-center opacity-55 animate-hero-bg"
+          />
+        </div>
+        <div
+          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+          style={{
+            opacity: tilt.active ? 1 : 0,
+            background: `radial-gradient(600px circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,90,31,0.16), transparent 65%)`,
+          }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#09090B] via-[#09090B]/80 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-transparent to-[#09090B]/60" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09090B] via-[#09090B]/80 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B] via-transparent to-[#09090B]/60" />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#FF5A1F]/40 bg-[#FF5A1F]/10 px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#FF8A5B] backdrop-blur-md">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 [perspective:1200px]">
+          <div
+            className="max-w-3xl transition-transform duration-300 ease-out [transform-style:preserve-3d]"
+            style={{
+              transform: tilt.active
+                ? `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateZ(18px)`
+                : "rotateX(0deg) rotateY(0deg) translateZ(0px)",
+            }}
+          >
+            <div
+              className="animate-hero-3d mb-5 inline-flex items-center gap-2 rounded-full border border-[#FF5A1F]/40 bg-[#FF5A1F]/10 px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#FF8A5B] backdrop-blur-md"
+              style={{ animationDelay: "0.05s" }}
+            >
               <Dumbbell className="h-3.5 w-3.5" />
               <span>INDIA&apos;S PREMIER MULTI-BRANCH GYM CHAIN</span>
             </div>
 
-            <h1 className="font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-[#F4EFE6] sm:text-6xl lg:text-7xl">
+            <h1
+              className="animate-hero-3d font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-[#F4EFE6] sm:text-6xl lg:text-7xl"
+              style={{ animationDelay: "0.18s" }}
+            >
               SERIOUS IRON.
               <br />
               <span className="bg-gradient-to-r from-[#FF5A1F] via-[#FF8547] to-[#D99B52] bg-clip-text text-transparent">
@@ -49,14 +102,20 @@ export default function HeroSection({ onOpenTrial }: HeroSectionProps) {
               </span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#D4D4D8] sm:text-lg">
+            <p
+              className="animate-hero-3d mt-6 max-w-xl text-base leading-relaxed text-[#D4D4D8] sm:text-lg"
+              style={{ animationDelay: "0.32s" }}
+            >
               Train at <strong className="text-[#F4EFE6]">{BRANCHES.length} flagship gyms</strong>{" "}
               across Mumbai, Bengaluru, Delhi, Kolkata, Hyderabad, Pune, Chennai &amp; Jaipur with
               one <strong className="text-[#F4EFE6]">All-India Gym Pass</strong>. Competition racks,
               certified personal trainers, and contrast recovery.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div
+              className="animate-hero-3d mt-8 flex flex-wrap items-center gap-4"
+              style={{ animationDelay: "0.45s" }}
+            >
               <button
                 type="button"
                 onClick={() => onOpenTrial()}
@@ -74,7 +133,10 @@ export default function HeroSection({ onOpenTrial }: HeroSectionProps) {
             </div>
 
             {/* Key Metrics Strip */}
-            <div className="mt-12 grid grid-cols-3 gap-4 border-t border-white/15 pt-7 max-w-xl">
+            <div
+              className="animate-hero-3d mt-12 grid grid-cols-3 gap-4 border-t border-white/15 pt-7 max-w-xl"
+              style={{ animationDelay: "0.58s" }}
+            >
               <div>
                 <div className="font-display text-2xl font-extrabold text-[#F4EFE6] sm:text-3xl">
                   08
