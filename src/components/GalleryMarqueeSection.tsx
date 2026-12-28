@@ -60,7 +60,7 @@ export default function GalleryMarqueeSection() {
 
       {/* Continuous Scrolling Image Strip */}
       <div className="relative w-full overflow-hidden">
-        <div className="animate-marquee flex gap-5 px-2">
+        <div className="animate-marquee-fast flex gap-5 px-2">
           {[...GALLERY_ITEMS, ...GALLERY_ITEMS].map((item, idx) => (
             <div
               key={`${item.city}-${idx}`}

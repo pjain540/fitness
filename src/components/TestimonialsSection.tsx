@@ -29,7 +29,7 @@ export default function TestimonialsSection() {
 
   useEffect(() => {
     if (isPaused) return;
-    const timer = setInterval(nextSlide, 5500);
+    const timer = setInterval(nextSlide, 2500);
     return () => clearInterval(timer);
   }, [isPaused, nextSlide]);
 
@@ -41,8 +41,6 @@ export default function TestimonialsSection() {
     <section
       id="testimonials"
       className="py-20 sm:py-28 border-b border-white/10 bg-[#09090B]"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header + Controls */}
@@ -90,6 +88,8 @@ export default function TestimonialsSection() {
           {[activeItem, nextItem].map((item, idx) => (
             <div
               key={`${item.id}-${currentIndex}-${idx}`}
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
               className={`relative rounded-3xl border border-white/10 bg-[#121216] p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#FF5A1F]/50 hover:shadow-[0_18px_40px_-15px_rgba(255,90,31,0.22)] ${
                 idx === 1 ? "hidden md:flex" : "flex"
               }`}

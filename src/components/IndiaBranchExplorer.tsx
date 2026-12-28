@@ -83,8 +83,6 @@ export default function IndiaBranchExplorer({ onBookBranch }: IndiaBranchExplore
     <section
       id="clubs"
       className="relative py-20 sm:py-28 border-b border-white/10"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -280,7 +278,11 @@ export default function IndiaBranchExplorer({ onBookBranch }: IndiaBranchExplore
           </div>
 
           {/* Right: Synced Branch Slider Card */}
-          <div className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#121216] overflow-hidden flex flex-col">
+          <div
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#121216] overflow-hidden flex flex-col transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#FF5A1F]/50 hover:shadow-[0_18px_40px_-15px_rgba(255,90,31,0.22)]"
+          >
             <div className="relative h-64 sm:h-72 w-full">
               <Image
                 src={activeBranch.image}

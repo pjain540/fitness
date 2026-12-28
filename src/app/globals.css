@@ -35,7 +35,14 @@ body {
   animation: marquee 28s linear infinite;
 }
 
-.animate-marquee:hover {
+.animate-marquee-fast {
+  display: flex;
+  width: max-content;
+  animation: marquee 14s linear infinite;
+}
+
+.animate-marquee:hover,
+.animate-marquee-fast:hover {
   animation-play-state: paused;
 }
 
