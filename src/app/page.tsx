@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import IndiaBranchExplorer from "@/components/IndiaBranchExplorer";
 import DisciplinesSection from "@/components/DisciplinesSection";
+import GalleryMarqueeSection from "@/components/GalleryMarqueeSection";
 import MembershipPassport from "@/components/MembershipPassport";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import FaqSection from "@/components/FaqSection";
@@ -28,6 +29,7 @@ export default function HomePage() {
         <HeroSection onOpenTrial={handleOpenTrial} />
         <IndiaBranchExplorer onBookBranch={handleOpenTrial} />
         <DisciplinesSection />
+        <GalleryMarqueeSection />
         <MembershipPassport onOpenTrial={handleOpenTrial} />
         <TestimonialsSection />
         <FaqSection />

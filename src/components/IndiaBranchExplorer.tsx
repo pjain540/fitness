@@ -1,8 +1,18 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { MapPin, Clock, Users, ArrowUpRight, Dumbbell, Compass } from "lucide-react";
+import {
+  MapPin,
+  Clock,
+  Users,
+  ArrowUpRight,
+  Dumbbell,
+  Compass,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
+import indiaMap from "@svg-maps/india";
 import { BRANCHES, Branch, Region } from "@/data/gymData";
 
 interface IndiaBranchExplorerProps {
@@ -11,26 +21,71 @@ interface IndiaBranchExplorerProps {
 
 const REGIONS: Region[] = ["All", "North", "West", "South", "East"];
 
-// Mathematically projected India border path (lon 68.1E-97.4E, lat 6.7N-37.1N -> 400x440)
-const INDIA_OUTLINE_PATH =
-  "M 104 21 L 144 41 L 159 67 L 153 98 L 184 111 L 227 146 L 276 142 L 292 156 L 349 125 L 384 140 L 356 186 L 331 219 L 313 192 L 272 163 L 279 223 L 256 241 L 212 275 L 184 300 L 175 336 L 163 386 L 141 402 L 125 377 L 107 339 L 95 306 L 83 258 L 83 229 L 75 223 L 43 224 L 36 215 L 26 196 L 51 154 L 95 116 L 107 92 L 107 77 L 95 54 Z";
+const BRANCH_STATE_MAP: Record<string, string> = {
+  "mumbai-bandra": "mh",
+  "pune-koregaonpark": "mh",
+  "bengaluru-indiranagar": "ka",
+  "delhi-hauzkhas": "dl",
+  "kolkata-parkstreet": "wb",
+  "hyderabad-jubileehills": "tg",
+  "chennai-alwarpet": "tn",
+  "jaipur-cscheme": "rj",
+};
 
 export default function IndiaBranchExplorer({ onBookBranch }: IndiaBranchExplorerProps) {
   const [selectedRegion, setSelectedRegion] = useState<Region>("All");
   const [selectedBranchId, setSelectedBranchId] = useState<string>(BRANCHES[0].id);
+  const [isPaused, setIsPaused] = useState(false);
 
   const filteredBranches =
     selectedRegion === "All"
       ? BRANCHES
       : BRANCHES.filter((b) => b.region === selectedRegion);
 
-  const activeBranch: Branch =
-    BRANCHES.find((b) => b.id === selectedBranchId) || filteredBranches[0] || BRANCHES[0];
+  const activeIndex = Math.max(
+    0,
+    filteredBranches.findIndex((b) => b.id === selectedBranchId)
+  );
+  const activeBranch: Branch = filteredBranches[activeIndex] || filteredBranches[0] || BRANCHES[0];
+
+  const handlePrevBranch = () => {
+    const prevIdx = (activeIndex - 1 + filteredBranches.length) % filteredBranches.length;
+    setSelectedBranchId(filteredBranches[prevIdx].id);
+  };
+
+  const handleNextBranch = () => {
+    const nextIdx = (activeIndex + 1) % filteredBranches.length;
+    setSelectedBranchId(filteredBranches[nextIdx].id);
+  };
+
+  useEffect(() => {
+    if (isPaused) return;
+    const list =
+      selectedRegion === "All"
+        ? BRANCHES
+        : BRANCHES.filter((b) => b.region === selectedRegion);
+    if (list.length <= 1) return;
+
+    const timer = setInterval(() => {
+      setSelectedBranchId((currId) => {
+        const idx = list.findIndex((b) => b.id === currId);
+        const nextIdx = idx === -1 ? 0 : (idx + 1) % list.length;
+        return list[nextIdx].id;
+      });
+    }, 2500);
+
+    return () => clearInterval(timer);
+  }, [isPaused, selectedRegion]);
 
   const occupancyPct = Math.round((activeBranch.liveCount / activeBranch.capacity) * 100);
 
   return (
-    <section id="clubs" className="relative py-20 sm:py-28 border-b border-white/10">
+    <section
+      id="clubs"
+      className="relative py-20 sm:py-28 border-b border-white/10"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -43,8 +98,8 @@ export default function IndiaBranchExplorer({ onBookBranch }: IndiaBranchExplore
               8 Cities. One Gym Standard.
             </h2>
             <p className="mt-3 max-w-xl text-base text-[#A1A1AA]">
-              Click any city pin on the India map or filter by region to check live gym floor
-              occupancy, equipment zones, and opening hours.
+              Click any city pin on the India map or slide through branches on the right — both stay
+              in sync with live floor occupancy and timings.
             </p>
           </div>
 
@@ -77,9 +132,9 @@ export default function IndiaBranchExplorer({ onBookBranch }: IndiaBranchExplore
           </div>
         </div>
 
-        {/* Main Grid: India Map + Spotlight Card */}
+        {/* Main Grid: India Map + Synced Branch Slider */}
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left: Interactive Geographically Projected India Map */}
+          {/* Left: Interactive India Map */}
           <div className="relative rounded-3xl border border-white/10 bg-[#121216] p-6 sm:p-8 lg:col-span-5 flex flex-col justify-between overflow-hidden">
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs uppercase tracking-widest text-[#A1A1AA]">
@@ -91,40 +146,37 @@ export default function IndiaBranchExplorer({ onBookBranch }: IndiaBranchExplore
               </span>
             </div>
 
-            <div className="relative my-4 flex items-center justify-center">
+            <div className="relative my-3 flex items-center justify-center">
               <svg
-                viewBox="0 0 400 430"
+                viewBox={indiaMap.viewBox}
                 className="w-full max-w-[360px] h-auto"
                 role="img"
                 aria-label="Interactive map of IronCore Gym branches across India"
               >
                 <defs>
                   <radialGradient id="indiaGlow" cx="45%" cy="55%" r="50%">
-                    <stop offset="0%" stopColor="#FF5A1F" stopOpacity="0.16" />
+                    <stop offset="0%" stopColor="#FF5A1F" stopOpacity="0.18" />
                     <stop offset="100%" stopColor="#121216" stopOpacity="0" />
                   </radialGradient>
                 </defs>
 
-                {/* Subtle lat/lon grid */}
-                <g stroke="rgba(255,255,255,0.04)" strokeWidth="1">
-                  <line x1="20" y1="110" x2="380" y2="110" />
-                  <line x1="20" y1="210" x2="380" y2="210" />
-                  <line x1="20" y1="310" x2="380" y2="310" />
-                  <line x1="120" y1="20" x2="120" y2="410" />
-                  <line x1="220" y1="20" x2="220" y2="410" />
-                  <line x1="320" y1="20" x2="320" y2="410" />
-                </g>
+                <circle cx="280" cy="360" r="270" fill="url(#indiaGlow)" />
 
-                <circle cx="170" cy="230" r="185" fill="url(#indiaGlow)" />
-
-                {/* Projected India Outline */}
-                <path
-                  d={INDIA_OUTLINE_PATH}
-                  fill="#1A1A22"
-                  stroke="rgba(244,239,230,0.22)"
-                  strokeWidth="1.75"
-                  strokeLinejoin="round"
-                />
+                {/* Real Cartographic India States */}
+                {indiaMap.locations.map((loc: { id: string; name: string; path: string }) => {
+                  const isActiveState = BRANCH_STATE_MAP[activeBranch.id] === loc.id;
+                  return (
+                    <path
+                      key={loc.id}
+                      d={loc.path}
+                      fill={isActiveState ? "#2A1B18" : "#1A1A22"}
+                      stroke={isActiveState ? "rgba(255,90,31,0.55)" : "rgba(244,239,230,0.16)"}
+                      strokeWidth="1.2"
+                      strokeLinejoin="round"
+                      className="transition-colors duration-300"
+                    />
+                  );
+                })}
 
                 {/* Network lines from active branch */}
                 {filteredBranches.map((branch) => {
@@ -136,18 +188,23 @@ export default function IndiaBranchExplorer({ onBookBranch }: IndiaBranchExplore
                       y1={activeBranch.mapY}
                       x2={branch.mapX}
                       y2={branch.mapY}
-                      stroke="rgba(255,90,31,0.25)"
-                      strokeWidth="1"
-                      strokeDasharray="3 4"
+                      stroke="rgba(255,90,31,0.3)"
+                      strokeWidth="1.4"
+                      strokeDasharray="5 6"
                     />
                   );
                 })}
 
-                {/* City Pins */}
+                {/* City Pins with collision-free labels */}
                 {filteredBranches.map((branch) => {
                   const isActive = branch.id === activeBranch.id;
-                  const labelOffsetX = branch.id === "pune-koregaonpark" ? 10 : branch.id === "mumbai-bandra" ? -52 : 10;
-                  const labelOffsetY = branch.id === "pune-koregaonpark" ? 11 : 4;
+                  const alignLeft =
+                    branch.id === "mumbai-bandra" ||
+                    branch.id === "bengaluru-indiranagar" ||
+                    branch.id === "jaipur-cscheme";
+                  const dx = alignLeft ? -14 : 14;
+                  const dy = branch.id === "pune-koregaonpark" ? 16 : 5;
+
                   return (
                     <g
                       key={branch.id}
@@ -155,28 +212,40 @@ export default function IndiaBranchExplorer({ onBookBranch }: IndiaBranchExplore
                       className="cursor-pointer"
                     >
                       {isActive && (
-                        <circle
-                          cx={branch.mapX}
-                          cy={branch.mapY}
-                          r="15"
-                          fill="rgba(255,90,31,0.16)"
-                          stroke="#FF5A1F"
-                          strokeWidth="1.5"
-                        />
+                        <>
+                          <circle
+                            cx={branch.mapX}
+                            cy={branch.mapY}
+                            r="22"
+                            fill="rgba(255,90,31,0.2)"
+                            stroke="#FF5A1F"
+                            strokeWidth="2"
+                          />
+                          <circle
+                            cx={branch.mapX}
+                            cy={branch.mapY}
+                            r="32"
+                            fill="none"
+                            stroke="#FF5A1F"
+                            strokeWidth="1.4"
+                            opacity="0.35"
+                          />
+                        </>
                       )}
                       <circle
                         cx={branch.mapX}
                         cy={branch.mapY}
-                        r={isActive ? 6.5 : 4.5}
+                        r={isActive ? 9 : 6}
                         fill={isActive ? "#FF5A1F" : "#D99B52"}
                         stroke="#09090B"
-                        strokeWidth="2"
+                        strokeWidth="2.5"
                       />
                       <text
-                        x={branch.mapX + labelOffsetX}
-                        y={branch.mapY + labelOffsetY}
-                        fill={isActive ? "#F4EFE6" : "#A1A1AA"}
-                        fontSize={isActive ? "11" : "9.5"}
+                        x={branch.mapX + dx}
+                        y={branch.mapY + dy}
+                        textAnchor={alignLeft ? "end" : "start"}
+                        fill={isActive ? "#FFFFFF" : "#D4D4D8"}
+                        fontSize={isActive ? "17" : "14"}
                         fontFamily="monospace"
                         fontWeight={isActive ? "700" : "500"}
                       >
@@ -210,24 +279,46 @@ export default function IndiaBranchExplorer({ onBookBranch }: IndiaBranchExplore
             </div>
           </div>
 
-          {/* Right: Active Branch Spotlight */}
+          {/* Right: Synced Branch Slider Card */}
           <div className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#121216] overflow-hidden flex flex-col">
             <div className="relative h-64 sm:h-72 w-full">
               <Image
                 src={activeBranch.image}
                 alt={`${activeBranch.city} ${activeBranch.neighborhood} gym`}
                 fill
-                className="object-cover"
+                className="object-cover transition-all duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#121216] via-[#121216]/35 to-transparent" />
 
-              <div className="absolute top-4 left-4 flex items-center gap-2">
-                <span className="rounded-full bg-[#09090B]/85 px-3 py-1 font-mono text-xs font-semibold text-[#FF5A1F] backdrop-blur-md border border-white/10">
-                  {activeBranch.code}
-                </span>
-                <span className="rounded-full bg-[#09090B]/85 px-3 py-1 font-mono text-xs text-[#F4EFE6] backdrop-blur-md border border-white/10">
-                  {activeBranch.region} India • {activeBranch.sqft}
-                </span>
+              {/* Top Badges + Slider Arrows */}
+              <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="rounded-full bg-[#09090B]/85 px-3 py-1 font-mono text-xs font-semibold text-[#FF5A1F] backdrop-blur-md border border-white/10">
+                    {activeBranch.code}
+                  </span>
+                  <span className="rounded-full bg-[#09090B]/85 px-3 py-1 font-mono text-xs text-[#F4EFE6] backdrop-blur-md border border-white/10">
+                    {activeBranch.region} India • {activeBranch.sqft}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handlePrevBranch}
+                    aria-label="Previous branch"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#09090B]/80 text-[#F4EFE6] backdrop-blur-md transition hover:border-[#FF5A1F] hover:text-[#FF5A1F] cursor-pointer"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNextBranch}
+                    aria-label="Next branch"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#09090B]/80 text-[#F4EFE6] backdrop-blur-md transition hover:border-[#FF5A1F] hover:text-[#FF5A1F] cursor-pointer"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
 
               <div className="absolute bottom-4 left-6 right-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
@@ -249,7 +340,7 @@ export default function IndiaBranchExplorer({ onBookBranch }: IndiaBranchExplore
             <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between gap-6">
               {/* Details Grid */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border border-white/5 bg-[#09090B]/60 p-4">
+                <div className="rounded-2xl border border-white/5 bg-[#09090B]/60 p-4 transition-all duration-300 hover:border-white/15">
                   <div className="flex items-center gap-2 font-mono text-xs text-[#A1A1AA]">
                     <MapPin className="h-3.5 w-3.5 text-[#FF5A1F]" />
                     <span>GYM ADDRESS</span>
@@ -259,7 +350,7 @@ export default function IndiaBranchExplorer({ onBookBranch }: IndiaBranchExplore
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-white/5 bg-[#09090B]/60 p-4">
+                <div className="rounded-2xl border border-white/5 bg-[#09090B]/60 p-4 transition-all duration-300 hover:border-white/15">
                   <div className="flex items-center justify-between font-mono text-xs text-[#A1A1AA]">
                     <span className="flex items-center gap-2">
                       <Clock className="h-3.5 w-3.5 text-[#FF5A1F]" />
@@ -298,11 +389,33 @@ export default function IndiaBranchExplorer({ onBookBranch }: IndiaBranchExplore
                 </div>
               </div>
 
-              {/* Action Row */}
+              {/* Synced Slider Dots + Action Row */}
               <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
-                <div className="font-mono text-xs text-[#A1A1AA]">
-                  FRONT DESK: <span className="text-[#F4EFE6]">{activeBranch.phone}</span>
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-1.5">
+                    {filteredBranches.map((branch) => {
+                      const isDotActive = branch.id === activeBranch.id;
+                      return (
+                        <button
+                          key={`dot-${branch.id}`}
+                          type="button"
+                          onClick={() => setSelectedBranchId(branch.id)}
+                          aria-label={`Select ${branch.city}`}
+                          className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                            isDotActive
+                              ? "w-7 bg-[#FF5A1F] shadow-[0_0_12px_rgba(255,90,31,0.6)]"
+                              : "w-2 bg-white/20 hover:bg-white/45"
+                          }`}
+                        />
+                      );
+                    })}
+                  </div>
+                  <span className="font-mono text-xs text-[#A1A1AA]">
+                    {String(activeIndex + 1).padStart(2, "0")}/
+                    {String(filteredBranches.length).padStart(2, "0")}
+                  </span>
                 </div>
+
                 <button
                   type="button"
                   onClick={() => onBookBranch(activeBranch.id)}

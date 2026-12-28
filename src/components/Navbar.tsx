@@ -13,6 +13,7 @@ export default function Navbar({ onOpenTrial }: NavbarProps) {
   const navLinks = [
     { label: "Branches", href: "#clubs" },
     { label: "Programs", href: "#programs" },
+    { label: "Gallery", href: "#gallery" },
     { label: "Memberships", href: "#membership" },
     { label: "Reviews", href: "#testimonials" },
     { label: "FAQ", href: "#faq" },

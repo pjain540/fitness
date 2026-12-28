@@ -9,6 +9,7 @@ export interface Branch {
   address: string;
   timings: string;
   phone: string;
+  email: string;
   sqft: string;
   liveCount: number;
   capacity: number;
@@ -70,6 +71,7 @@ export const BRANCHES: Branch[] = [
     address: "Level 3, Pali Hill Arcade, 16th Road, Bandra West, Mumbai 400050",
     timings: "05:30 – 23:00 IST",
     phone: "+91 22 4890 1101",
+    email: "mumbai@ironcoregym.in",
     sqft: "14,500 sq ft",
     liveCount: 44,
     capacity: 90,
@@ -82,8 +84,9 @@ export const BRANCHES: Branch[] = [
       "Steam, Ice Bath & Locker Lounge",
     ],
     highlight: "Flagship Bandra gym with competition racks, skyline cardio deck, and contrast recovery.",
-    mapX: 84,
-    mapY: 257,
+    // Projected coordinates on @svg-maps/india viewBox "0 0 612 696"
+    mapX: 98,
+    mapY: 428,
   },
   {
     id: "bengaluru-indiranagar",
@@ -94,6 +97,7 @@ export const BRANCHES: Branch[] = [
     address: "742, 100 Feet Road, HAL 2nd Stage, Indiranagar, Bengaluru 560038",
     timings: "05:00 – 23:00 IST",
     phone: "+91 80 4123 7702",
+    email: "bengaluru@ironcoregym.in",
     sqft: "13,200 sq ft",
     liveCount: 51,
     capacity: 85,
@@ -106,8 +110,8 @@ export const BRANCHES: Branch[] = [
       "Sauna & Cold Plunge",
     ],
     highlight: "Three-level Indiranagar gym built for strength athletes, runners, and tech professionals.",
-    mapX: 141,
-    mapY: 337,
+    mapX: 196,
+    mapY: 565,
   },
   {
     id: "delhi-hauzkhas",
@@ -118,6 +122,7 @@ export const BRANCHES: Branch[] = [
     address: "A-18, Deer Park Enclave, Hauz Khas, New Delhi 110016",
     timings: "05:30 – 22:30 IST",
     phone: "+91 11 4602 8803",
+    email: "delhi@ironcoregym.in",
     sqft: "12,800 sq ft",
     liveCount: 38,
     capacity: 80,
@@ -130,8 +135,8 @@ export const BRANCHES: Branch[] = [
       "Steam & Recovery Suite",
     ],
     highlight: "South Delhi's premier strength gym featuring calibrated plates and dedicated deadlift platforms.",
-    mapX: 137,
-    mapY: 132,
+    mapX: 187,
+    mapY: 210,
   },
   {
     id: "kolkata-parkstreet",
@@ -142,6 +147,7 @@ export const BRANCHES: Branch[] = [
     address: "42, Park Street, Mullick Bazar, Kolkata 700016",
     timings: "05:30 – 22:30 IST",
     phone: "+91 33 4012 7704",
+    email: "kolkata@ironcoregym.in",
     sqft: "11,200 sq ft",
     liveCount: 31,
     capacity: 75,
@@ -154,8 +160,8 @@ export const BRANCHES: Branch[] = [
       "Protein Bar & Steam Room",
     ],
     highlight: "Central Kolkata's spacious iron gym with imported plate-loaded machines and certified trainers.",
-    mapX: 274,
-    mapY: 211,
+    mapX: 432,
+    mapY: 365,
   },
   {
     id: "hyderabad-jubileehills",
@@ -166,6 +172,7 @@ export const BRANCHES: Branch[] = [
     address: "Plot 409, Road No. 36, Jubilee Hills, Hyderabad 500033",
     timings: "05:30 – 22:30 IST",
     phone: "+91 40 4852 9905",
+    email: "hyderabad@ironcoregym.in",
     sqft: "12,000 sq ft",
     liveCount: 33,
     capacity: 80,
@@ -178,8 +185,8 @@ export const BRANCHES: Branch[] = [
       "Personal Training Lounge",
     ],
     highlight: "Double-height Jubilee Hills gym combining heavy free weights, turf conditioning, and recovery.",
-    mapX: 153,
-    mapY: 279,
+    mapX: 218,
+    mapY: 465,
   },
   {
     id: "pune-koregaonpark",
@@ -190,6 +197,7 @@ export const BRANCHES: Branch[] = [
     address: "Bungalow 11, Lane 7, Koregaon Park, Pune 411001",
     timings: "05:30 – 22:00 IST",
     phone: "+91 20 4120 5506",
+    email: "pune@ironcoregym.in",
     sqft: "10,400 sq ft",
     liveCount: 29,
     capacity: 65,
@@ -202,8 +210,8 @@ export const BRANCHES: Branch[] = [
       "Outdoor Cold Plunge",
     ],
     highlight: "Indoor-outdoor Koregaon Park gym with shaded turf lanes and full powerlifting racks.",
-    mapX: 96,
-    mapY: 264,
+    mapX: 120,
+    mapY: 442,
   },
   {
     id: "chennai-alwarpet",
@@ -214,6 +222,7 @@ export const BRANCHES: Branch[] = [
     address: "24, Boat Club Road, Alwarpet, Chennai 600028",
     timings: "05:30 – 22:00 IST",
     phone: "+91 44 4318 6607",
+    email: "chennai@ironcoregym.in",
     sqft: "10,800 sq ft",
     liveCount: 26,
     capacity: 70,
@@ -226,8 +235,8 @@ export const BRANCHES: Branch[] = [
       "Cryo & Recovery Room",
     ],
     highlight: "Quiet, climate-controlled Alwarpet gym equipped with Eleiko racks and biomechanics coaching.",
-    mapX: 174,
-    mapY: 336,
+    mapX: 250,
+    mapY: 562,
   },
   {
     id: "jaipur-cscheme",
@@ -238,6 +247,7 @@ export const BRANCHES: Branch[] = [
     address: "S-9, Ashok Marg, C-Scheme, Jaipur 302001",
     timings: "05:30 – 22:00 IST",
     phone: "+91 141 409 4408",
+    email: "jaipur@ironcoregym.in",
     sqft: "9,800 sq ft",
     liveCount: 24,
     capacity: 65,
@@ -250,8 +260,8 @@ export const BRANCHES: Branch[] = [
       "Shake & Recovery Bar",
     ],
     highlight: "Jaipur's flagship strength and conditioning gym with personal training and rooftop turf.",
-    mapX: 119,
-    mapY: 154,
+    mapX: 162,
+    mapY: 252,
   },
 ];
 
