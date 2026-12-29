@@ -49,7 +49,7 @@ export default function Navbar({ onOpenTrial }: NavbarProps) {
     { label: "Branches", href: "#clubs" },
     { label: "Programs", href: "#programs" },
     { label: "Gallery", href: "#gallery" },
-    { label: "3D Gym", href: "/virtual-gym" },
+    // { label: "3D Gym", href: "/virtual-gym" },
     { label: "Memberships", href: "#membership" },
     { label: "BMI", href: "#bmi-calculator" },
     { label: "Reviews", href: "#testimonials" },

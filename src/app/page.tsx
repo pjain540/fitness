@@ -6,7 +6,7 @@ import HeroSection from "@/components/HeroSection";
 import IndiaBranchExplorer from "@/components/IndiaBranchExplorer";
 import DisciplinesSection from "@/components/DisciplinesSection";
 import GalleryMarqueeSection from "@/components/GalleryMarqueeSection";
-import VirtualGymPromoSection from "@/components/VirtualGymPromoSection";
+// import VirtualGymPromoSection from "@/components/VirtualGymPromoSection";
 import MembershipPassport from "@/components/MembershipPassport";
 import BmiBodyIndexSection from "@/components/BmiBodyIndexSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
@@ -35,7 +35,7 @@ export default function HomePage() {
         <IndiaBranchExplorer onBookBranch={handleOpenTrial} />
         <DisciplinesSection activeId={activeProgramId} onSelect={setActiveProgramId} />
         <GalleryMarqueeSection />
-        <VirtualGymPromoSection />
+        {/* <VirtualGymPromoSection /> */}
         <MembershipPassport onOpenTrial={handleOpenTrial} />
         <BmiBodyIndexSection onOpenTrial={handleOpenTrial} />
         <TestimonialsSection />
