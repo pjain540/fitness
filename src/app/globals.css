@@ -49,12 +49,16 @@ html[data-theme="light"] .bg-\[\#09090B\]\/80 {
 }
 
 html[data-theme="light"] .bg-\[\#09090B\]\/60,
-html[data-theme="light"] .bg-\[\#09090B\]\/70 {
+html[data-theme="light"] .bg-\[\#09090B\]\/70,
+html[data-theme="light"] .bg-\[\#09090B\]\/90 {
   background-color: #f1eee7 !important;
 }
 
 html[data-theme="light"] .bg-\[\#121216\],
 html[data-theme="light"] .bg-\[\#121216\]\/60,
+html[data-theme="light"] .bg-\[\#121216\]\/80,
+html[data-theme="light"] .bg-\[\#121216\]\/85,
+html[data-theme="light"] .bg-\[\#121216\]\/90,
 html[data-theme="light"] .bg-\[\#141419\],
 html[data-theme="light"] .bg-\[\#15151A\],
 html[data-theme="light"] .bg-\[\#16161C\],
@@ -66,7 +70,12 @@ html[data-theme="light"] .from-\[\#1B1412\] {
   --tw-gradient-from: #fff4ee !important;
 }
 
-html[data-theme="light"] .to-\[\#121216\] {
+html[data-theme="light"] .via-\[\#121216\] {
+  --tw-gradient-via: #ffffff !important;
+}
+
+html[data-theme="light"] .to-\[\#121216\],
+html[data-theme="light"] .to-\[\#0C0C10\] {
   --tw-gradient-to: #ffffff !important;
 }
 
