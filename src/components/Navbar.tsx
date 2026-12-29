@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useSyncExternalStore } from "react";
-import { Dumbbell, MapPin, Menu, X, ArrowUpRight, Sun, Moon } from "lucide-react";
+import { Dumbbell, Menu, X, ArrowUpRight, Sun, Moon } from "lucide-react";
 
 const THEME_EVENT = "ironcore-theme-change";
 
@@ -51,6 +51,7 @@ export default function Navbar({ onOpenTrial }: NavbarProps) {
     { label: "Gallery", href: "#gallery" },
     { label: "3D Gym", href: "/virtual-gym" },
     { label: "Memberships", href: "#membership" },
+    { label: "BMI", href: "#bmi-calculator" },
     { label: "Reviews", href: "#testimonials" },
     { label: "FAQ", href: "#faq" },
   ];
@@ -96,13 +97,6 @@ export default function Navbar({ onOpenTrial }: NavbarProps) {
           >
             {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
-          <a
-            href="#clubs"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 font-mono text-xs text-[#D99B52] transition hover:border-[#D99B52]/40 hover:bg-white/10"
-          >
-            <MapPin className="h-3.5 w-3.5 text-[#FF5A1F]" />
-            <span>8 Indian Cities</span>
-          </a>
           <button
             type="button"
             onClick={() => onOpenTrial()}

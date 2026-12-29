@@ -8,6 +8,7 @@ import DisciplinesSection from "@/components/DisciplinesSection";
 import GalleryMarqueeSection from "@/components/GalleryMarqueeSection";
 import VirtualGymPromoSection from "@/components/VirtualGymPromoSection";
 import MembershipPassport from "@/components/MembershipPassport";
+import BmiBodyIndexSection from "@/components/BmiBodyIndexSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import FaqSection from "@/components/FaqSection";
 import CoachesAndFooter from "@/components/CoachesAndFooter";
@@ -36,6 +37,7 @@ export default function HomePage() {
         <GalleryMarqueeSection />
         <VirtualGymPromoSection />
         <MembershipPassport onOpenTrial={handleOpenTrial} />
+        <BmiBodyIndexSection onOpenTrial={handleOpenTrial} />
         <TestimonialsSection />
         <FaqSection />
         <CoachesAndFooter
